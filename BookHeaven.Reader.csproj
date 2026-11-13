@@ -38,7 +38,7 @@
     <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904;$(WarningsNotAsErrors)</WarningsNotAsErrors>
     <Features>runtime-async=on</Features>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)|$(Platform)|$(Configuration)'=='net11.0-android|AnyCPU|Release'">>
+  <PropertyGroup Condition="'$(TargetFramework)|$(Platform)|$(Configuration)'=='net11.0-android|AnyCPU|Release'">
     <PublishReadyToRun>True</PublishReadyToRun>
     <PublishTrimmed>True</PublishTrimmed>
   </PropertyGroup>
