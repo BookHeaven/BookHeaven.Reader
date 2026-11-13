@@ -40,6 +40,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)|$(Platform)|$(Configuration)'=='net11.0-android|AnyCPU|Release'">>
     <PublishReadyToRun>True</PublishReadyToRun>
+    <PublishTrimmed>True</PublishTrimmed>
   </PropertyGroup>
   <PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(IsPublishing)' != 'true'">
     <RuntimeIdentifiers>android-x64;android-arm;android-arm64</RuntimeIdentifiers>
