@@ -461,6 +461,13 @@ const selectWordAtPointer = pointerId => {
     debounceSelectionChange();
 };
 
+const cancelPendingSelectionGesture = () => {
+    clearTimeout(selection.pointer?.longPressTimeout);
+    selection.pointer = null;
+    pageTurn.blockedDirection = 0;
+    clearSelectionPageTurnTimer();
+};
+
 const handleSelectionPointerMove = event => {
     if (event.pointerId !== selection.pointer?.id) return;
 
@@ -472,6 +479,9 @@ const handleSelectionPointerMove = event => {
         selection.pointer.mode === SelectionGesture.WORD) {
         const wasHighlightPending =
             selection.pointer.mode === SelectionGesture.HIGHLIGHT_PENDING;
+        const isTouchPending =
+            selection.pointer.pointerType === 'touch' &&
+            selection.pointer.mode === SelectionGesture.PENDING;
         const distance = Math.hypot(
             event.clientX - selection.pointer.originX,
             event.clientY - selection.pointer.originY);
@@ -479,6 +489,11 @@ const handleSelectionPointerMove = event => {
 
         clearTimeout(selection.pointer.longPressTimeout);
         selection.pointer.longPressTimeout = null;
+        if (isTouchPending) {
+            // A touch drag before the long press is a scroll, not a selection.
+            cancelPendingSelectionGesture();
+            return;
+        }
         if (wasHighlightPending) {
             transitionSelectionGesture(SelectionGesture.HIGHLIGHT_CANCELLED);
             return;
