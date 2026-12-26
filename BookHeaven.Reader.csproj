@@ -69,15 +69,15 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BlazorPanzoom" Version="0.2.1" />
-    <PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="11.0.10" />
-    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+    <PackageReference Include="CommunityToolkit.Maui" Version="18.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="11.0.20" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
     <PackageReference Include="MimeTypeMapOfficial" Version="1.0.17" />
     <PackageReference Include="Nerdbank.GitVersioning" Version="3.10.94">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="System.Drawing.Common" Version="11.0.0" />
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Platforms\Windows\Services\AppDrawerService.cs">
