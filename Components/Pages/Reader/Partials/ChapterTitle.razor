@@ -61,7 +61,10 @@
 
         try
         {
-            var title = ReaderService.State?.ChapterTitle ?? string.Empty;
+            // Comics have a single chapter ("Cover"), so the title adds no information.
+            var title = ReaderService.State?.IsComic == true
+                ? string.Empty
+                : ReaderService.State?.ChapterTitle ?? string.Empty;
             var titleMeasurement = await _module.InvokeAsync<TitleMeasurement>("measureTitle", _containerRef, _textRef, _pageRef, title);
 
             if (titleMeasurement.AvailableWidth == _currentAvailableWidth && _currentTitle == title) return;
