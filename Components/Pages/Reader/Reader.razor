@@ -69,6 +69,22 @@
 					hyphens: none !important;
 				}
 			}
+
+			/* Each comic page occupies exactly one column, so pagination is
+			   deterministic and matches the page count known from the archive. */
+			& .comic-page {
+				width: var(--page-width);
+				height: var(--page-height);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				break-inside: avoid;
+
+				&:not(:last-child) {
+					break-after: column;
+				}
+			}
 		}
 
 		table {
@@ -157,7 +173,7 @@
 <Overlay
 	Progress="@(ReaderService.State?.ProgressAsPercentage ?? 0)"
 	BookTitle="@ReaderService.State?.Ebook?.Title"
-	ChapterTitle="@ReaderService.State?.ChapterTitle"
+	ChapterTitle="@(ReaderService.State?.IsComic == true ? string.Empty : ReaderService.State?.ChapterTitle)"
 	IsTocEmpty="ReaderService.State?.Ebook?.Content.TableOfContents.Count == 0"
 	OnAnnotationSelected="NavigateToAnnotationAsync" />
 <TableOfContents
