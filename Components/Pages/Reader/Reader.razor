@@ -1,158 +1,15 @@
-﻿@using System.Globalization
-@using BookHeaven.Core.DOM.Text.Abstractions
+﻿@using BookHeaven.Core.Components.Reader
 @using BookHeaven.Reader.Components.Pages.Reader.Partials
 @using BookHeaven.Reader.Components.Pages.Reader.Partials.TextSelection
 @attribute [Route($"{Urls.Reader}/{{id:guid}}")]
 @layout EmptyLayout
-<!--suppress CssUnresolvedCustomProperty -->
 <style>
 	html {
 		font-size: 16px;
 	}
-
 	body {
 		margin: 0 !important;
 		overflow: hidden;
-	}
-
-	@@scope (.viewer) {
-		:scope {
-			container-type: size;
-			--column-count: 1;
-			--chapter-page: @ReaderService.State?.PageNumber;
-			--font-size: @ReaderService.Settings?.FontSize.ToString("0.00", CultureInfo.InvariantCulture);
-			--line-height: @ReaderService.Settings?.LineHeight.ToString("0.00", CultureInfo.InvariantCulture);
-			--letter-spacing: @ReaderService.Settings?.LetterSpacing.ToString("0.00", CultureInfo.InvariantCulture);
-			--paragraph-spacing: @ReaderService.Settings?.ParagraphSpacing.ToString("0.00", CultureInfo.InvariantCulture);
-			--text-indent: @ReaderService.Settings?.TextIndent.ToString("0.00", CultureInfo.InvariantCulture);
-			--word-spacing: @ReaderService.Settings?.WordSpacing.ToString("0.00", CultureInfo.InvariantCulture);
-			--margin-vertical: @ReaderService.Settings?.VerticalMargin.ToString("0.00", CultureInfo.InvariantCulture);
-			--margin-horizontal: @ReaderService.Settings?.HorizontalMargin.ToString("0.00", CultureInfo.InvariantCulture);
-			--page-gap: var(--margin-horizontal);
-			--page-height: 100cqh;
-			--page-width: 100cqw;
-
-			@@media (min-width: 800px) and (orientation: landscape) {
-				--column-count: 2;
-				--page-gap: calc(var(--margin-horizontal) * 2);
-				--page-width: calc((100cqw - (var(--page-gap) * 1rem)) / 2);
-			}
-
-			margin: calc(var(--margin-vertical) * 1rem) calc(var(--margin-horizontal) * 1rem);
-
-
-			& > .chapter {
-				height: var(--page-height);
-				column-width: var(--page-width);
-				font-size: calc(var(--font-size) * 1px) !important;
-				line-height: @ITextMeasurer.NormalLineHeightMultiplier.ToString("0.00", CultureInfo.InvariantCulture);
-				letter-spacing: calc(var(--letter-spacing) * 1px);
-				column-gap: calc(var(--page-gap) * 1rem);
-				padding: 0;
-				orphans: 1;
-				widows: 1;
-
-
-				&.current {
-					transform: translateX(
-						calc(
-							(var(--page-width) + (var(--page-gap) * 1rem))
-							* (var(--chapter-page) - 1)
-							* var(--column-count)
-							* -1
-						)
-					);
-				}
-
-				& p {
-					word-break: auto-phrase !important;
-					hyphens: none !important;
-				}
-			}
-
-			/* Each comic page occupies exactly one column, so pagination is
-			   deterministic and matches the page count known from the archive. */
-			& .comic-page {
-				width: var(--page-width);
-				height: var(--page-height);
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				text-align: center;
-				break-inside: avoid;
-
-				&:not(:last-child) {
-					break-after: column;
-				}
-			}
-		}
-
-		table {
-			table-layout: fixed !important;
-		}
-
-		img, svg, image, figure {
-			box-sizing: border-box;
-			object-fit: contain !important;
-			break-inside: avoid !important;
-			max-width: 100%;
-			max-height: var(--page-height) !important;
-			float: none !important;
-		}
-
-		:scope > .chapter p:not([class]) {
-			margin-block: calc(var(--paragraph-spacing) * 1pt) !important;
-		}
-
-		:scope sup {
-			font-size: 0.6em;
-			line-height: normal;
-			font-weight: bold;
-			vertical-align: baseline !important;
-		}
-
-		:scope .drop-cap {
-			orphans: 2;
-			display: flow-root;
-
-			&::first-letter {
-				initial-letter: 2;
-				margin-inline-end: 0.3em;
-			}
-
-			& + p {
-				clear: both;
-			}
-		}
-
-		@if (!string.IsNullOrEmpty(ReaderService.State?.CurrentChapter?.ParagraphClassName))
-		{
-			<text>
-				:scope > .chapter p@("." + ReaderService.State?.CurrentChapter?.ParagraphClassName) {
-					margin-block: calc(var(--paragraph-spacing) * 1pt) !important;
-				}
-			</text>
-		}
-
-		@foreach (var stylesheet in ReaderService.State?.Styles ?? [])
-		{
-			<text>
-				:scope @(".stylesheet-" + stylesheet.Identifier) {
-					@stylesheet.Content
-				}
-			</text>
-		}
-
-		::highlight(bookheaven-highlight) {
-			background-color: #d9d9d9;
-			color: inherit;
-			text-decoration: underline;
-		}
-
-		::highlight(bookheaven-selection) {
-			background-color: rgba(51, 119, 255, .32);
-			color: inherit;
-		}
 	}
 </style>
 <StandbyWallpaper ImageSrc="@UrlBuilder.CoverUrl(Id)" />
@@ -164,11 +21,14 @@
 	<Message Content="@Translations.LOADING_BOOK" />
 }
 
-<FontManager />
+@if (ReaderService.Settings is not null)
+{
+	<FontManager />
+}
 <Navigation />
 @if (ReaderService.State?.CurrentChapter is not null)
 {
-	<TextSelectionHandler @ref="_textSelection" />
+	<TextSelectionHandler @ref="_textSelection" OnAnnotationLocationNotFound="ShowAnnotationLocationNotFoundAsync" />
 }
 <Overlay
 	Progress="@(ReaderService.State?.ProgressAsPercentage ?? 0)"
@@ -182,15 +42,9 @@
 
 
 <div class="reader-surface flex h-screen flex-col select-none touch-none @(ReaderService.IsInitialLoadReady ? "" : "opacity-0")">
-	<div class="viewer flex-1 min-h-0 min-w-0 overflow-clip @(ReaderService.IsCurrentChapterLoaded ? "" : "opacity-0")">
-		<div
-			class="chapter current @(string.Join(" ", ReaderService.State?.CurrentChapter?.Stylesheets.Select(s => "stylesheet-" + s) ?? []))">
-			@if (ReaderService.State?.CurrentChapter is not null)
-			{
-				@((MarkupString)ReaderService.State.CurrentChapter.Content)
-			}
-		</div>
-	</div>
+	<ReaderSurface @key="(Id, PreferencesService.ProfileId)" BookId="Id" ProfileId="PreferencesService.ProfileId"
+		Class="@($"viewer flex-1 min-h-0 min-w-0 overflow-clip {(ReaderService.IsCurrentChapterLoaded ? "" : "opacity-0")}")"
+		RestoreHighlights="RestoreHighlightsAsync" ViewStateChanged="StateHasChanged" />
 	<div class="mx-2 mb-2 gap-1 grid h-[24px] grid-cols-[75px_1fr_75px] items-center">
 		<div class="gap-0.5 flex items-center">
 			<Clock />

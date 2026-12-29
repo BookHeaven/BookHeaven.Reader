@@ -2,7 +2,7 @@ import {
     ClearTextSelection,
     ConsumeSelectionCancellation,
     HasTextSelection
-} from './TextSelection/TextSelectionHandler.razor.js';
+} from '../../../../_content/BookHeaven.Core/Components/Reader/Selection/ReaderSelection.razor.js';
 
 let dotNetReference;
 let buttons = [];

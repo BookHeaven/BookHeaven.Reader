@@ -1,95 +1,40 @@
-﻿@using BookHeaven.Core.Features.Reader.Abstractions
+@using BookHeaven.Core.Components.Reader.TableOfContents
 @using BookHeaven.EbookManager.Entities
-@implements IAsyncDisposable
-@if (Entry.Title != null)
-{
-    <span id="@Entry.Id" class="scroll-mt-40 flex w-full items-center">
-        @if (Entry.Entries.Count > 0)
-        {
-            <Button OnClick="() => _collapsed = !_collapsed">
-                @if (_collapsed)
-                {
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
-                }
-                else
-                {
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-down"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg>
-                }
-            </Button>
-        }
-        <Button Class="@(_isSelected.Then("font-bold") + " text-left w-full !justify-start")" OnClick="@(() => ReaderService.NavigateToChapter(Entry))">@Entry.Title</Button>
-    </span>
-}
 
-@if (Entry.Entries.Count > 0)
-{
-    if (!_collapsed || Entry.Title == null)
-    {
-        <ul class="ms-5 list-none">
-            @foreach (var chapter in Entry.Entries)
-            {
-                <li>
-                    <TableOfContentsEntry Entry="chapter" />
-                </li>
-            }
-        </ul>
-    }
-}
+<ReaderTocEntry Entry="Entry" CurrentChapterId="@CurrentChapterId" ScrollSelectedIntoView="true">
+    <Content Context="item">
+        @if (item.Entry.Title is not null)
+        {
+            <span id="@item.Entry.Id" class="scroll-mt-40 flex w-full items-center">
+                @if (item.Entry.Entries.Count > 0)
+                {
+                    <Button OnClick="item.Toggle">
+                        @if (!item.IsExpanded)
+                        {
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                        }
+                        else
+                        {
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-down"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg>
+                        }
+                    </Button>
+                }
+                <Button Class="@(item.IsSelected.Then("font-bold") + " text-left w-full !justify-start")" OnClick="item.Navigate">@item.Entry.Title</Button>
+            </span>
+        }
+        @if (item.Entry.Entries.Count > 0 && (item.IsExpanded || item.Entry.Title is null))
+        {
+            <ul class="ms-5 list-none">
+                @foreach (var chapter in item.Entry.Entries)
+                {
+                    <li @key="chapter"><TableOfContentsEntry Entry="chapter" /></li>
+                }
+            </ul>
+        }
+    </Content>
+</ReaderTocEntry>
 
 @code {
-    [Inject] IJSRuntime JsRuntime { get; set; } = null!;
-    [Inject] IReaderService ReaderService { get; set; } = null!;
-    
-    [Parameter] public TocEntry Entry { get; set; } = null!;
-
+    [Parameter, EditorRequired] public TocEntry Entry { get; set; } = null!;
     [CascadingParameter] public string? CurrentChapterId { get; set; }
-    
-    private IJSObjectReference? _jsModule;
-    private bool _collapsed = true;
-    private bool _isSelected;
-    private bool _shouldScroll;
-
-    private string? _lastSelectedChapterId;
-
-    protected override void OnInitialized()
-    {
-        if (Entry.Entries.Count > 0) _collapsed = !Entry.ContainsEntry(CurrentChapterId!);
-    }
-    
-    protected override void OnParametersSet()
-    {
-        if (Entry.Id != null) _isSelected = CurrentChapterId == Entry.Id;
-
-        if (_isSelected && _lastSelectedChapterId != Entry.Id)
-        {
-            _shouldScroll = true;
-            _lastSelectedChapterId = Entry.Id;
-        }
-    }
-    
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        try
-        {
-            if (firstRender)
-            {
-                _jsModule = await JsRuntime.InvokeAsync<IJSObjectReference>("import", "./Components/Pages/Reader/Partials/TableOfContentsEntry.razor.js");
-            }
-            if (_shouldScroll && _jsModule is not null)
-            {
-                _shouldScroll = false;
-                await _jsModule!.InvokeVoidAsync("ScrollToChapterInIndex", CurrentChapterId);
-            }
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Error in TableOfContentsEntry component", ex);
-        }
-    }
-    
-    public async ValueTask DisposeAsync()
-    {
-        if (_jsModule != null) await _jsModule.DisposeAsync();
-    }
-
 }

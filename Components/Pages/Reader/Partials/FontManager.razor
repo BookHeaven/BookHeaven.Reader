@@ -1,68 +1,25 @@
-﻿@using BookHeaven.Core.Abstractions.Services
-@using BookHeaven.Core.Features.Fonts
+@using BookHeaven.Core.Abstractions.Services
+@using BookHeaven.Core.Components.Reader.Fonts
 @using BookHeaven.Core.Features.Reader.Abstractions
-@using BookHeaven.Reader.Features.Preferences.Services
-@implements IDisposable
-@if(_fonts.Count == 0) return;
-<style>
-	@foreach (var font in _fonts)
-	{
-		@font.GetFontFace(UrlBuilder.FontUrl(font.Family, font.FileName));
-	}
-	@@scope (.viewer) {
-		:scope {
-			font-family: '@ReaderSettingsService.ReaderSettings?.SelectedFont', serif;
-		}
-	}
-</style>
+
+<ReaderFontCatalog SelectedFamilyOnly="true">
+    <Content Context="fonts">
+        @if (fonts.Count > 0)
+        {
+            <style>
+                @foreach (var font in fonts)
+                {
+                    @font.GetFontFace(UrlBuilder.FontUrl(font.Family, font.FileName));
+                }
+                @@scope (.viewer) {
+                    :scope { font-family: '@ReaderSettingsService.ReaderSettings?.SelectedFont', serif; }
+                }
+            </style>
+        }
+    </Content>
+</ReaderFontCatalog>
+
 @code {
-	[Inject] private IReaderSettingsService ReaderSettingsService { get; set; } = null!;
-	[Inject] private ISender Sender { get; set; } = null!;
-	[Inject] private PreferencesService PreferencesService { get; set; } = null!;
-	[Inject] private IUrlBuilder UrlBuilder { get; set; } = null!;
-	
-	List<Font> _fonts = [];
-	string? _fontFamily = string.Empty;
-	bool _hasLoadedFonts;
-
-	protected override void OnInitialized()
-	{
-		ReaderSettingsService.OnSettingChanged += OnSelectedFontChanged;
-	}
-
-	protected override async Task OnAfterRenderAsync(bool firstRender)
-	{
-		if (_hasLoadedFonts || ReaderSettingsService.ReaderSettings is null) return;
-
-		await GetFonts();
-		_hasLoadedFonts = true;
-		await InvokeAsync(StateHasChanged);
-	}
-	
-	private async Task GetFonts()
-	{
-		_fontFamily = ReaderSettingsService.ReaderSettings?.SelectedFont;
-		var getFonts = await Sender.Send(new GetAllFonts.Query(_fontFamily));
-		if (getFonts.IsFailure)
-		{
-			return;
-		}
-
-		_fonts = getFonts.Value;
-	}
-	
-	private async void OnSelectedFontChanged(string? settingName)
-	{
-		if (!string.IsNullOrEmpty(settingName) &&
-		    settingName != nameof(ReaderSettingsService.ReaderSettings.SelectedFont)) return;
-
-		await GetFonts();
-		await InvokeAsync(StateHasChanged);
-	}
-
-	public void Dispose()
-	{
-		ReaderSettingsService.OnSettingChanged -= OnSelectedFontChanged;
-	}
-
+    [Inject] private IReaderSettingsService ReaderSettingsService { get; set; } = null!;
+    [Inject] private IUrlBuilder UrlBuilder { get; set; } = null!;
 }
