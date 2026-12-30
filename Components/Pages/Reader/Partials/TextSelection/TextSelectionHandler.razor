@@ -1,49 +1,26 @@
-@using System.Globalization
 @using BookHeaven.Core.Components.Reader.Selection
+@using BookHeaven.Core.Entities
 @using BookHeaven.Reader.Components.Dialogs.Annotations
 
-<ReaderSelection @ref="_selection" StartHandleLabel="@Translations.SELECTION_START" EndHandleLabel="@Translations.SELECTION_END"
-                 CopyRequested="CopyAsync" AnnotationLocationNotFound="OnAnnotationLocationNotFound">
-    <SelectionTemplate Context="selection">
-        <div id="reader-selection-action" class="bg-white text-lg border-black divide-black fixed z-[1001] flex w-max items-center divide-x overflow-hidden rounded-full border select-none"
-             data-anchor-x="@selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture)"
-             style="left: @(selection.SelectionActionLeft.ToString(CultureInfo.InvariantCulture))px; top: @(selection.SelectionActionTop.ToString(CultureInfo.InvariantCulture))px; visibility: @(selection.IsSelectionActionPositioned ? "visible" : "hidden")"
-             @onclick:stopPropagation="true">
-            @if (selection.IsEditedHighlightModified)
-            {
-                <button class="px-3 py-1 active:bg-black active:text-neutral-50 text-nowrap" @onclick="selection.ApplyEditedHighlight">@Translations.APPLY</button>
-            }
-            else
-            {
-                @if (selection.SelectionActions.Contains(SelectionAction.Highlight))
-                {
-                    <button class="px-3 py-1 active:bg-black active:text-neutral-50 text-nowrap" @onclick="selection.ApplyHighlight">@Translations.HIGHLIGHT</button>
-                }
-                @if (selection.SelectionActions.Contains(SelectionAction.RemoveHighlight))
-                {
-                    <button class="px-3 py-1 active:bg-black active:text-neutral-50 text-nowrap" @onclick="selection.RemoveHighlight">@Translations.REMOVE_HIGHLIGHT</button>
-                }
-                <button class="px-3 py-1 active:bg-black active:text-neutral-50 text-nowrap" @onclick="selection.EditNote">@Translations.NOTE</button>
-                @if (selection.SelectionActions.Contains(SelectionAction.Combine))
-                {
-                    <button class="px-3 py-1 active:bg-black active:text-neutral-50 text-nowrap" @onclick="selection.CombineHighlights">@Translations.COMBINE</button>
-                }
-            }
-            <button class="px-3 py-1 active:bg-black active:text-neutral-50 text-nowrap" @onclick="selection.CopySelection">@Translations.COPY</button>
-        </div>
-    </SelectionTemplate>
-    <NoteTemplate Context="selection">
-        <AnnotationNoteDialog Annotation="selection.NoteAnnotation!" OnSave="selection.SaveNote" OnCancel="selection.CancelNote" />
-    </NoteTemplate>
-</ReaderSelection>
+<ReaderSelectionControls @ref="_selection"
+                         CopyRequested="CopyAsync"
+                         AnnotationLocationNotFound="OnAnnotationLocationNotFound">
+    <NoteEditorTemplate Context="selection">
+        <AnnotationNoteDialog Annotation="selection.NoteAnnotation!"
+                              OnSave="selection.SaveNote"
+                              OnCancel="selection.CancelNote" />
+    </NoteEditorTemplate>
+</ReaderSelectionControls>
 
 @code {
     [Parameter] public EventCallback OnAnnotationLocationNotFound { get; set; }
-    private ReaderSelection? _selection;
+
+    private ReaderSelectionControls? _selection;
 
     public Task RestoreHighlightsAsync() => _selection?.RestoreHighlightsAsync() ?? Task.CompletedTask;
+
     public Task NavigateToAnnotationAsync(BookAnnotation annotation) =>
         _selection?.NavigateToAnnotationAsync(annotation) ?? Task.CompletedTask;
 
-    private static async Task CopyAsync(string text) => await Clipboard.SetTextAsync(text);
+    private static Task CopyAsync(string text) => Clipboard.SetTextAsync(text);
 }
