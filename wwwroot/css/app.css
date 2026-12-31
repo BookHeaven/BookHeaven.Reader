@@ -42,7 +42,7 @@
     }
     
     select {
-        @apply bg-white border border-black rounded px-2 py-1;
+        @apply bg-white border-black rounded px-2 py-1 border;
     }
 }
 
@@ -72,6 +72,10 @@
 
 html, body {
     font-family: 'Montserrat';
+}
+
+:root {
+    color-scheme: only light;
 }
 
 /*body {
