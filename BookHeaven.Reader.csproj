@@ -68,6 +68,7 @@
     <None Remove="screenshots\**" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" Version="5.0.0-1.25277.114" PrivateAssets="all" />
     <PackageReference Include="BlazorPanzoom" Version="0.2.1" />
     <PackageReference Include="CommunityToolkit.Maui" Version="18.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="11.0.20" />
@@ -83,11 +84,6 @@
     <Compile Update="Platforms\Windows\Services\AppDrawerService.cs">
       <ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
     </Compile>
-    <Compile Update="Resources\Localization\Translations.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Translations.resx</DependentUpon>
-    </Compile>
     <Compile Remove="screenshots\**" />
   </ItemGroup>
   <ItemGroup Condition="'$(UseNuget)' != 'true'">
@@ -98,11 +94,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Resources\Localization\Translations.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Translations.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Resources\Localization\Translations.es.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
+      <Public>true</Public>
     </EmbeddedResource>
     <EmbeddedResource Remove="screenshots\**" />
   </ItemGroup>
