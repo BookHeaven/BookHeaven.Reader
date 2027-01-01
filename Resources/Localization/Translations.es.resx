@@ -252,6 +252,99 @@
         <value>Limpiar caché</value>
     </data>
     <data name="CACHE_CLEARED" xml:space="preserve">
-        <value>Se ha limpiado la caché</value>
+        <value>Se ha vaciado la caché</value>
+    </data>
+    <data name="PROFILE_SELECT" xml:space="preserve">
+        <value>Selecciona tu perfil</value>
+    </data>
+    <data name="PROFILE_ADD_LATER" xml:space="preserve">
+        <value>Más adelante podrás añadir otros perfiles.</value>
+    </data>
+    <data name="SETTINGS_GENERAL" xml:space="preserve">
+        <value>General</value>
+    </data>
+    <data name="SETTINGS_CUSTOMIZATION" xml:space="preserve">
+        <value>Personalización</value>
+    </data>
+    <data name="SERVER_URL_WARNING" xml:space="preserve">
+        <value>Cámbiala solo si la nueva URL apunta al mismo servidor.</value>
+    </data>
+    <data name="SCREENSAVER_DESCRIPTION" xml:space="preserve">
+        <value>Configura BookHeaven como salvapantallas para mostrar la portada del libro que estás leyendo —o un fondo genérico— cuando el dispositivo entre en reposo. Esta opción depende del dispositivo.</value>
+    </data>
+    <data name="SCREENSAVER_SETTINGS_OPEN" xml:space="preserve">
+        <value>Abrir ajustes del salvapantallas</value>
+    </data>
+    <data name="STANDBY_WALLPAPER_WORKAROUND" xml:space="preserve">
+        <value>Activar alternativa para el fondo en reposo</value>
+    </data>
+    <data name="STANDBY_WALLPAPER_WORKAROUND_INFO" xml:space="preserve">
+        <value>Si tu dispositivo no permite cambiar el salvapantallas o no funciona, prueba esta opción. Muestra una pantalla propia al dejar la aplicación en segundo plano. Solo se verá si el dispositivo admite un fondo transparente en reposo y nunca aparecerá fuera de esta aplicación.</value>
+    </data>
+    <data name="COLOR_TEMPERATURE_ADJUSTMENT" xml:space="preserve">
+        <value>Ajustar la temperatura de color</value>
+    </data>
+    <data name="COLOR_TEMPERATURE_NON_EINK" xml:space="preserve">
+        <value>Esta opción solo resulta útil en pantallas que no sean de tinta electrónica.</value>
+    </data>
+    <data name="OPACITY" xml:space="preserve">
+        <value>Opacidad</value>
+    </data>
+    <data name="NO_INTERNET_CONNECTION" xml:space="preserve">
+        <value>No hay conexión a Internet.</value>
+    </data>
+    <data name="LOCAL_IP_UNAVAILABLE" xml:space="preserve">
+        <value>No se ha podido obtener la dirección IP local del dispositivo.</value>
+    </data>
+    <data name="NO_SERVER_RESPONSE" xml:space="preserve">
+        <value>El servidor no ha respondido.</value>
+    </data>
+    <data name="SERVER_CONNECTION_UNKNOWN_ERROR" xml:space="preserve">
+        <value>Se ha producido un error inesperado al conectar con el servidor.</value>
+    </data>
+    <data name="SERVER_URL_NOT_SET" xml:space="preserve">
+        <value>No se ha indicado la URL del servidor.</value>
+    </data>
+    <data name="SERVER_PING_FAILED" xml:space="preserve">
+        <value>El servidor no ha respondido a la comprobación de conexión: {0}</value>
+    </data>
+    <data name="FAILED_TO_GET_BOOKS_FROM_SERVER" xml:space="preserve">
+        <value>No se han podido obtener los libros del servidor.</value>
+    </data>
+    <data name="FAILED_TO_GET_AUTHORS_FROM_SERVER" xml:space="preserve">
+        <value>No se han podido obtener los autores del servidor.</value>
+    </data>
+    <data name="FAILED_TO_GET_PROFILES_FROM_SERVER" xml:space="preserve">
+        <value>No se han podido obtener los perfiles del servidor.</value>
+    </data>
+    <data name="FAILED_TO_GET_BOOK_PROGRESS_FROM_SERVER" xml:space="preserve">
+        <value>No se ha podido obtener el progreso de lectura del servidor.</value>
+    </data>
+    <data name="FAILED_TO_GET_BOOKS_PROGRESS_FROM_SERVER" xml:space="preserve">
+        <value>No se ha podido obtener del servidor el progreso de lectura de los libros.</value>
+    </data>
+    <data name="FAILED_TO_DOWNLOAD_BOOK_FROM_SERVER" xml:space="preserve">
+        <value>No se ha podido descargar el libro del servidor.</value>
+    </data>
+    <data name="FAILED_TO_UPDATE_BOOK_PROGRESS_FROM_SERVER" xml:space="preserve">
+        <value>No se ha podido actualizar el progreso de lectura en el servidor.</value>
+    </data>
+    <data name="FAILED_TO_SYNC_READING_HISTORY" xml:space="preserve">
+        <value>No se ha podido sincronizar el historial de lectura con el servidor.</value>
+    </data>
+    <data name="FAILED_TO_SYNC_ANNOTATIONS" xml:space="preserve">
+        <value>No se han podido sincronizar las anotaciones con el servidor.</value>
+    </data>
+    <data name="FAILED_TO_ACKNOWLEDGE_ANNOTATION_DELETIONS" xml:space="preserve">
+        <value>No se han podido confirmar las eliminaciones de anotaciones sincronizadas.</value>
+    </data>
+    <data name="FAILED_TO_BACKUP_PROFILE_SETTINGS" xml:space="preserve">
+        <value>No se han podido guardar los ajustes del perfil en el servidor.</value>
+    </data>
+    <data name="FAILED_TO_DOWNLOAD_FONTS_FROM_SERVER" xml:space="preserve">
+        <value>No se han podido descargar las fuentes del servidor.</value>
+    </data>
+    <data name="APP_ICON" xml:space="preserve">
+        <value>Icono de la aplicación</value>
     </data>
 </root>

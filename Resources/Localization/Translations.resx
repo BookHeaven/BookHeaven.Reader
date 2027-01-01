@@ -261,4 +261,97 @@
     <data name="CACHE_CLEARED" xml:space="preserve">
         <value>Cache cleared</value>
     </data>
+    <data name="PROFILE_SELECT" xml:space="preserve">
+        <value>Select your profile</value>
+    </data>
+    <data name="PROFILE_ADD_LATER" xml:space="preserve">
+        <value>You can add more profiles later.</value>
+    </data>
+    <data name="SETTINGS_GENERAL" xml:space="preserve">
+        <value>General</value>
+    </data>
+    <data name="SETTINGS_CUSTOMIZATION" xml:space="preserve">
+        <value>Customization</value>
+    </data>
+    <data name="SERVER_URL_WARNING" xml:space="preserve">
+        <value>Only change this if the new URL points to the exact same server instance.</value>
+    </data>
+    <data name="SCREENSAVER_DESCRIPTION" xml:space="preserve">
+        <value>Set BookHeaven as your screensaver to show the cover of your current book, or a generic wallpaper, when your device goes to sleep. Availability depends on your device.</value>
+    </data>
+    <data name="SCREENSAVER_SETTINGS_OPEN" xml:space="preserve">
+        <value>Open screensaver settings</value>
+    </data>
+    <data name="STANDBY_WALLPAPER_WORKAROUND" xml:space="preserve">
+        <value>Enable standby wallpaper workaround</value>
+    </data>
+    <data name="STANDBY_WALLPAPER_WORKAROUND_INFO" xml:space="preserve">
+        <value>If your device doesn't let you change the screensaver, or it doesn't work, try this option. It shows a custom screen when the app moves to the background. It only appears if your device supports a transparent standby wallpaper, and it won't appear outside this app.</value>
+    </data>
+    <data name="COLOR_TEMPERATURE_ADJUSTMENT" xml:space="preserve">
+        <value>Enable color temperature adjustment</value>
+    </data>
+    <data name="COLOR_TEMPERATURE_NON_EINK" xml:space="preserve">
+        <value>This is only useful on non-e-ink displays.</value>
+    </data>
+    <data name="OPACITY" xml:space="preserve">
+        <value>Opacity</value>
+    </data>
+    <data name="NO_INTERNET_CONNECTION" xml:space="preserve">
+        <value>No internet connection.</value>
+    </data>
+    <data name="LOCAL_IP_UNAVAILABLE" xml:space="preserve">
+        <value>Couldn't get the device's local IP address.</value>
+    </data>
+    <data name="NO_SERVER_RESPONSE" xml:space="preserve">
+        <value>The server didn't respond.</value>
+    </data>
+    <data name="SERVER_CONNECTION_UNKNOWN_ERROR" xml:space="preserve">
+        <value>An unexpected error occurred while connecting to the server.</value>
+    </data>
+    <data name="SERVER_URL_NOT_SET" xml:space="preserve">
+        <value>The server URL hasn't been set.</value>
+    </data>
+    <data name="SERVER_PING_FAILED" xml:space="preserve">
+        <value>The server didn't respond to the connection check: {0}</value>
+    </data>
+    <data name="FAILED_TO_GET_BOOKS_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't get books from the server.</value>
+    </data>
+    <data name="FAILED_TO_GET_AUTHORS_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't get authors from the server.</value>
+    </data>
+    <data name="FAILED_TO_GET_PROFILES_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't get profiles from the server.</value>
+    </data>
+    <data name="FAILED_TO_GET_BOOK_PROGRESS_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't get reading progress from the server.</value>
+    </data>
+    <data name="FAILED_TO_GET_BOOKS_PROGRESS_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't get reading progress for the books from the server.</value>
+    </data>
+    <data name="FAILED_TO_DOWNLOAD_BOOK_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't download the book from the server.</value>
+    </data>
+    <data name="FAILED_TO_UPDATE_BOOK_PROGRESS_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't update reading progress on the server.</value>
+    </data>
+    <data name="FAILED_TO_SYNC_READING_HISTORY" xml:space="preserve">
+        <value>Couldn't sync reading history with the server.</value>
+    </data>
+    <data name="FAILED_TO_SYNC_ANNOTATIONS" xml:space="preserve">
+        <value>Couldn't sync annotations with the server.</value>
+    </data>
+    <data name="FAILED_TO_ACKNOWLEDGE_ANNOTATION_DELETIONS" xml:space="preserve">
+        <value>Couldn't confirm the synced annotation deletions.</value>
+    </data>
+    <data name="FAILED_TO_BACKUP_PROFILE_SETTINGS" xml:space="preserve">
+        <value>Couldn't back up profile settings to the server.</value>
+    </data>
+    <data name="FAILED_TO_DOWNLOAD_FONTS_FROM_SERVER" xml:space="preserve">
+        <value>Couldn't download fonts from the server.</value>
+    </data>
+    <data name="APP_ICON" xml:space="preserve">
+        <value>App icon</value>
+    </data>
 </root>

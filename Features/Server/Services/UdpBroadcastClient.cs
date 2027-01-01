@@ -3,6 +3,7 @@ using System.Net.Sockets;
 using System.Text;
 using BookHeaven.Core.Constants;
 using BookHeaven.Core.Shared;
+using BookHeaven.Reader.Resources.Localization;
 
 #if ANDROID31_0_OR_GREATER
 using Android.App;
@@ -22,7 +23,7 @@ public sealed class UdpBroadcastClient
     {
         if(Connectivity.Current.NetworkAccess == NetworkAccess.None)
         {
-            return new Error("No internet connection");
+            return new Error(Translations.NO_INTERNET_CONNECTION);
         }
         
         IPAddress? ip = null;
@@ -51,7 +52,7 @@ public sealed class UdpBroadcastClient
 #endif
         if (ip is null)
         {
-            return new Error("Unable to get local IP address");
+            return new Error(Translations.LOCAL_IP_UNAVAILABLE);
         }
         
         using var udpClient = new UdpClient();
@@ -74,7 +75,7 @@ public sealed class UdpBroadcastClient
                 var completedTask = await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(10)));
                 if (completedTask != task)
                 {
-                    return new Error("No response from server");
+                    return new Error(Translations.NO_SERVER_RESPONSE);
                 }
 
                 var result = task.Result;
@@ -95,7 +96,7 @@ public sealed class UdpBroadcastClient
         }
         catch (Exception)
         {
-            return new Error("Unknown error while connecting the to server");
+            return new Error(Translations.SERVER_CONNECTION_UNKNOWN_ERROR);
         }
     }
 }

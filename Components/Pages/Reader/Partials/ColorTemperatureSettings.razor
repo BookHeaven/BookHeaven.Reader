@@ -1,8 +1,8 @@
 ﻿@using BookHeaven.Reader.Features.Preferences.Services
 @using BookHeaven.Reader.Features.Reader.Helpers
 <div class="border-black bg-white p-5 border-t-2 border-solid" @onclick:stopPropagation="true">
-	<CheckBox Label="Enable color temperature adjustment" @bind-Checked="PreferencesService.EnableColorTemperatureAdjustment"/>
-	<p class="italic">This is only useful for non e-ink displays</p>
+	<CheckBox Label="@Translations.COLOR_TEMPERATURE_ADJUSTMENT" @bind-Checked="PreferencesService.EnableColorTemperatureAdjustment"/>
+	<p class="italic">@Translations.COLOR_TEMPERATURE_NON_EINK</p>
 	@if (PreferencesService.EnableColorTemperatureAdjustment)
 	{
 		<div class="my-3 flex items-center justify-center">
@@ -15,7 +15,7 @@
 			}
 		</div>
 		<RangeSlider 
-			Label="Opacity"
+			Label="@Translations.OPACITY"
 			Min="0.1m"
 			Max="1"
 			Increment="0.1m"

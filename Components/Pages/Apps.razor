@@ -35,7 +35,7 @@
 	            @onclick="@(() => AppDrawerService.OpenApp(app.PackageName!))"
 	            @oncontextmenu="@(e => ShowContextMenu(e, app))"
 	            @oncontextmenu:preventDefault="true">
-                <img src="data:image/png;base64,@app.IconBase64" class="w-16 px-2 mx-auto" alt="App icon" draggable="false"/>
+                <img src="data:image/png;base64,@app.IconBase64" class="w-16 px-2 mx-auto" alt="@Translations.APP_ICON" draggable="false"/>
                 <label class="text-xs mt-2 overflow-hidden text-center text-nowrap text-ellipsis select-none">@app.Name</label>
             </div>
         }

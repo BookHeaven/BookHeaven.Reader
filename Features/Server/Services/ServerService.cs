@@ -11,6 +11,7 @@ using BookHeaven.Core.Features.ReadingHistory;
 using BookHeaven.Core.Shared;
 using BookHeaven.Reader.Features.Preferences.Services;
 using BookHeaven.Reader.Features.Server.Abstractions;
+using BookHeaven.Reader.Resources.Localization;
 using Microsoft.Extensions.Logging;
 using Font = BookHeaven.Core.Entities.Font;
 
@@ -31,14 +32,14 @@ public sealed class ServerService(
 	{
 		if(Connectivity.Current.NetworkAccess == NetworkAccess.None)
 		{
-			return new Error("No internet connection");
+			return new Error(Translations.NO_INTERNET_CONNECTION);
 		}
 			
 		var url = preferencesService.ServerUrl;
 
 		if (string.IsNullOrEmpty(url))
 		{
-			return new Error("Server URL is not set");
+			return new Error(Translations.SERVER_URL_NOT_SET);
 		}
 			
 		if(_httpClient.BaseAddress == null)
@@ -51,7 +52,7 @@ public sealed class ServerService(
 			var response = await _httpClient.GetAsync("api/ping");
 			return response.IsSuccessStatusCode 
 				? Result.Success()
-				: new Error("Server did not respond to ping: " + response.ReasonPhrase);
+				: new Error(string.Format(Translations.SERVER_PING_FAILED, response.ReasonPhrase));
 		}
 		catch (Exception ex)
 		{
@@ -73,7 +74,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to get books from server");
-			return new Error("Failed to get books from server");
+			return new Error(Translations.FAILED_TO_GET_BOOKS_FROM_SERVER);
 		}
 	}
 
@@ -90,7 +91,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to get authors from server");
-			return new Error("Failed to get authors from server");
+			return new Error(Translations.FAILED_TO_GET_AUTHORS_FROM_SERVER);
 		}
 	}
 
@@ -107,7 +108,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to get profiles from server");
-			return new Error("Failed to get profiles from server");
+			return new Error(Translations.FAILED_TO_GET_PROFILES_FROM_SERVER);
 		}
 	}
 
@@ -123,7 +124,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to get book progress from server");
-			return new Error("Failed to get book progress from server");
+			return new Error(Translations.FAILED_TO_GET_BOOK_PROGRESS_FROM_SERVER);
 		}
 	}
 
@@ -137,7 +138,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to get books progress from server");
-			return new Error("Failed to get books progress from server");
+			return new Error(Translations.FAILED_TO_GET_BOOKS_PROGRESS_FROM_SERVER);
 		}
 	}
 
@@ -163,7 +164,7 @@ public sealed class ServerService(
 			}
 			if (saveBook.IsFailure)
 			{
-				return new Error("Failed to download book from server");
+				return new Error(Translations.FAILED_TO_DOWNLOAD_BOOK_FROM_SERVER);
 			}
 			
 			if(shouldCacheContent)
@@ -175,7 +176,7 @@ public sealed class ServerService(
 			var getProgress = await GetBookProgress(profileId, book.BookId);
 			if (getProgress.IsFailure)
 			{
-				return new Error("Failed to get book progress from server");
+				return new Error(Translations.FAILED_TO_GET_BOOK_PROGRESS_FROM_SERVER);
 			}
 				
 			var progress = getProgress.Value;
@@ -202,7 +203,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to download book from server");
-			return new Error("Failed to download book from server");
+			return new Error(Translations.FAILED_TO_DOWNLOAD_BOOK_FROM_SERVER);
 		}
 	}
 
@@ -279,14 +280,14 @@ public sealed class ServerService(
 			var response = await _httpClient.PutAsJsonAsync(endpoint, progress);
 			if(!response.IsSuccessStatusCode)
 			{
-				return new Error("Failed to update book progress from server");
+				return new Error(Translations.FAILED_TO_UPDATE_BOOK_PROGRESS_FROM_SERVER);
 			}
 			return Result.Success();
 		}
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to update book progress from server");
-			return new Error("Failed to update book progress from server");
+			return new Error(Translations.FAILED_TO_UPDATE_BOOK_PROGRESS_FROM_SERVER);
 		}
 	}
 
@@ -300,12 +301,12 @@ public sealed class ServerService(
 		try
 		{
 			var response = await _httpClient.PutAsJsonAsync("api/history/sync", entries);
-			return response.IsSuccessStatusCode ? Result.Success() : new Error("Failed to sync reading history to server");
+			return response.IsSuccessStatusCode ? Result.Success() : new Error(Translations.FAILED_TO_SYNC_READING_HISTORY);
 		}
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to sync reading history to server");
-			return new Error("Failed to sync reading history to server");
+			return new Error(Translations.FAILED_TO_SYNC_READING_HISTORY);
 		}
 	}
 
@@ -330,7 +331,7 @@ public sealed class ServerService(
 			logger.LogError(ex, "Failed to get pending annotation deletions for book {BookId} and profile {ProfileId}",
 				bookId,
 				profileId);
-			return new Error("Failed to sync book annotations with server");
+			return new Error(Translations.FAILED_TO_SYNC_ANNOTATIONS);
 		}
 
 		var serverAnnotations = await PutAnnotationsSync(bookId, profileId, localAnnotations.Value, pendingDeletions);
@@ -354,7 +355,7 @@ public sealed class ServerService(
 			logger.LogError(ex, "Failed to acknowledge synced annotation deletions for book {BookId} and profile {ProfileId}",
 				bookId,
 				profileId);
-			return new Error("Failed to acknowledge synced annotation deletions");
+			return new Error(Translations.FAILED_TO_ACKNOWLEDGE_ANNOTATION_DELETIONS);
 		}
 
 		return Result.Success();
@@ -399,7 +400,7 @@ public sealed class ServerService(
 					profileId,
 					response.StatusCode,
 					errorResponse);
-				return new Error("Failed to sync book annotations with server");
+				return new Error(Translations.FAILED_TO_SYNC_ANNOTATIONS);
 			}
 
 			return await response.Content.ReadFromJsonAsync<List<BookAnnotation>>() ?? [];
@@ -407,7 +408,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to sync book annotations with server");
-			return new Error("Failed to sync book annotations with server");
+			return new Error(Translations.FAILED_TO_SYNC_ANNOTATIONS);
 		}
 	}
 
@@ -443,14 +444,14 @@ public sealed class ServerService(
 			var response = await _httpClient.PutAsJsonAsync(endpoint, settings);
 			if(!response.IsSuccessStatusCode)
 			{
-				return new Error("Failed to backup profile settings to server");
+				return new Error(Translations.FAILED_TO_BACKUP_PROFILE_SETTINGS);
 			}
 			return Result.Success();
 		}
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to backup profile settings to server");
-			return new Error("Failed to backup profile settings to server");
+			return new Error(Translations.FAILED_TO_BACKUP_PROFILE_SETTINGS);
 		}
 	}
 
@@ -516,7 +517,7 @@ public sealed class ServerService(
 		catch (Exception ex)
 		{
 			logger.LogError(ex, "Failed to download fonts from server");
-			return new Error("Failed to download fonts from server");
+			return new Error(Translations.FAILED_TO_DOWNLOAD_FONTS_FROM_SERVER);
 		}
 	}
 }
